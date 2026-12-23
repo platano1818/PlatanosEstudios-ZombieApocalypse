@@ -1,0 +1,36 @@
+name: Compilar Zombie Apocalypse
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Extraer ZIP
+        run: |
+          unzip -o "PlatanosEstudios-ZombieApocalypse (1).zip" -d proyecto
+
+      - name: Compilar
+        run: |
+          cd proyecto
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Guardar JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zombie-Apocalypse-JAR
+          path: proyecto/build/libs/*.jar
